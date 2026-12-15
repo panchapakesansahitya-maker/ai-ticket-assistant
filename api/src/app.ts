@@ -1,14 +1,13 @@
 import express from "express";
 import cors from "cors";
 import pool from "./db";
-
+import ticketsRouter from "./routes/tickets.routes"
+import { errorHandler, notFound } from "./middleware/errors";
 const app = express();
 
-app.use(cors({origin: "http://localhosy:4200"}));
+app.use(cors({origin: "http://localhost:4200"}));
 app.use(express.json());
-app.get("/health", async(_req, res) => {
-    await pool.query("SELECT 1");
-    res.json({ok:true});
-})
-
-export default app
+app.use("/tickets", ticketsRouter);
+app.use(notFound);
+app.use(errorHandler);
+export default app;
