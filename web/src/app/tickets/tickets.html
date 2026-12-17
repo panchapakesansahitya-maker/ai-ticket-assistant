@@ -1,0 +1,19 @@
+<h1>Support tickets</h1>
+@if(error()) {
+    <p style="color: crimson"> {{error () }}</p>
+}
+
+<form (ngSubmit)="add()">
+    <input [(ngModel)]="title" name="title" placeholder="Title" required/>
+    <textarea name="description" placeholder="description" [(ngModel)]="description"></textarea>
+    <button type="submit">Create ticket</button>
+</form>
+
+<ul>
+    @for(t of tickets(); track t.id) {
+        <li><strong> {{t.title}} </strong> - {{t.status}} - {{t.description}} </li>
+    }
+    @empty {
+        <li>No tickets yet.</li>
+    }
+</ul>
