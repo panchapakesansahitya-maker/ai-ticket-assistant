@@ -33,9 +33,6 @@ export async function getOne(req: Request, res: Response) {
 export async function update(req: Request, res: Response) {
   const id = parseId(req.params.id as string);
   const { status, title, description } = req.body ?? {};
-  if (status && !Statuses.includes(status)) {
-    throw new HttpError(400, `status must be one of ${Statuses.join(",")}`);
-  }
   const ticket = await service.updateTicket(id, { status, description, title });
   if (!ticket) throw new HttpError(404, "Ticket not found");
   res.status(201).json(ticket);

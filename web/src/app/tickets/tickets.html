@@ -1,19 +1,29 @@
 <h1>Support tickets</h1>
 @if(error()) {
-    <p style="color: crimson"> {{error () }}</p>
+<p style="color: crimson"> {{error () }}</p>
 }
+@if(!auth.loggedIn()) {
+<form (ngSubmit)="login()">
+    <input name="email" type="email" [(ngModel)]="email" placeholder="Email">
+    <input name="password" type="password" [(ngModel)]="password" placeholder="Password">
+    <button type="submit">Log in</button>
+
+</form>
+} @else {
+<button (click)="logout()">Log out</button>
 
 <form (ngSubmit)="add()">
-    <input [(ngModel)]="title" name="title" placeholder="Title" required/>
+    <input [(ngModel)]="title" name="title" placeholder="Title" required />
     <textarea name="description" placeholder="description" [(ngModel)]="description"></textarea>
     <button type="submit">Create ticket</button>
 </form>
 
 <ul>
     @for(t of tickets(); track t.id) {
-        <li><strong> {{t.title}} </strong> - {{t.status}} - {{t.description}} </li>
+    <li><strong> {{t.title}} </strong> - {{t.status}} - {{t.description}} </li>
     }
     @empty {
-        <li>No tickets yet.</li>
+    <li>No tickets yet.</li>
     }
 </ul>
+}

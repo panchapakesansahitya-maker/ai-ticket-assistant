@@ -1,6 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { Ticket, TicketService } from '../ticket.service';
+import { Ticket, TicketService } from '../services/ticket.service';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../services/auth.service';
 @Component({
   imports: [FormsModule],
   selector: 'app-tickets',
@@ -9,12 +10,15 @@ import { FormsModule } from '@angular/forms';
 })
 export class Tickets implements OnInit{
   private api = inject(TicketService)
+  private auth = inject(AuthService);
+  email = "";
+  password = "";
   tickets = signal<Ticket[]>([]);
   error = signal("");
   title = "";
   description = "";
   ngOnInit(): void {
-    this.load()
+    if(this.auth.loggedIn()) this.load()
   }
 
   load() {
@@ -32,7 +36,23 @@ export class Tickets implements OnInit{
         this.title = "";
         this.description = "";
       },
-      error: (e) => this.error.set(e.error?.error ?? "Could not create the ticket")
+      error: (e:any) => this.error.set(e.error?.error ?? "Could not create the ticket")
     })
+  }
+
+  login() {
+    this.auth.login(this.email, this.password).subscribe({
+      next: () => {
+        this.password = "";
+        this.error.set("");
+        this.load();
+      },
+      error: () => this.error.set("Wrong email or password")
+    })
+  }
+
+  logout() {
+    this.auth.logout();
+    this.tickets.set([]);
   }
 }
