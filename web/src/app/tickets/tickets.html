@@ -20,7 +20,14 @@
 
 <ul>
     @for(t of tickets(); track t.id) {
-    <li><strong> {{t.title}} </strong> - {{t.status}} - {{t.description}} </li>
+    <li>
+        <strong> {{t.title}} </strong>
+        <select (change)="setStatus(t, $any($event.target).value)">
+            <option value="open" [selected]="t.status === 'open'">Open</option>
+            <option value="in_progress" [selected]="t.status === 'in_progress'">In progress</option>
+            <option value="resolved" [selected]="t.status === 'resolved'">Resolved</option>
+        </select>
+    </li>
     }
     @empty {
     <li>No tickets yet.</li>

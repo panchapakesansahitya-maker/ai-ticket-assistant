@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { Ticket, TicketService } from '../services/ticket.service';
+import { Ticket, TicketService, TicketStatus } from '../services/ticket.service';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../services/auth.service';
 @Component({
@@ -54,5 +54,14 @@ export class Tickets implements OnInit{
   logout() {
     this.auth.logout();
     this.tickets.set([]);
+  }
+
+  setStatus(t: Ticket, status: string) {
+    this.api.updateStatus(t.id, status as TicketStatus).subscribe({
+      next: (updated) => this.tickets.update((list) => list.map((x) => (
+        x.id === updated.id ? updated : x
+      ))),
+      error: (e) => this.error.set(e.error?.error ?? "Could not update the status")
+    })
   }
 }
