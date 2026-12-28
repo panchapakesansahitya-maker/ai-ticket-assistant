@@ -1,6 +1,5 @@
 import express from "express";
 import cors from "cors";
-import pool from "./db";
 import ticketsRouter from "./routes/tickets.routes"
 import authRouter from "./routes/auth.routes"
 import { errorHandler, notFound } from "./middleware/errors";
