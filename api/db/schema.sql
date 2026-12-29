@@ -14,3 +14,5 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+ALTER TABLE tickets ADD COLUMN IF NOT EXISTS ai_triage JSONB;
